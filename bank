@@ -1,0 +1,154 @@
+package exp5;
+import java.util.Scanner;
+class CashTree {
+ protected String bankName;
+ protected String codeNo;
+ protected String location;
+ protected String custName;
+ protected int accNo;
+ protected double balance;
+
+ public CashTree(String bankName, String codeNo, String location, String custName, int accNo, double balance) {
+     this.bankName = bankName;
+     this.codeNo = codeNo;
+     this.location = location;
+     this.custName = custName;
+     this.accNo = accNo;
+     this.balance = balance;
+ }
+
+ public void viewBalance() {
+     System.out.println("Customer: " + custName);
+     System.out.println("Account No: " + accNo);
+     System.out.println("Bank: " + bankName);
+     System.out.println("Current Balance: " + balance);
+ }
+
+ public void withdraw(double amount) {
+     if (balance >= amount) {
+         balance -= amount;
+         System.out.println("Withdrawn: " + amount);
+     } else {
+         System.out.println("Insufficient balance!");
+     }
+ }
+
+ public void deposit(double amount) {
+     balance += amount;
+     System.out.println("Deposited: " + amount);
+ }
+}
+class SBI_Bank extends CashTree {
+ private final double interestRate = 0.06;
+ private final double serviceCharge = 5;
+
+ public SBI_Bank(String custName, int accNo, double balance) {
+     super("SBI Bank", "SBI001", "Chennai", custName, accNo, balance);
+ }
+ public void withdraw(double amount) {
+     double totalAmount = amount + serviceCharge;
+     if (balance >= totalAmount) {
+         balance -= totalAmount;
+         System.out.println("Withdrawn: " + amount + " (Service Charge: " + serviceCharge + ")");
+     } else {
+         System.out.println("Insufficient balance!");
+     }
+ }
+ public void deposit(double amount) {
+     double interest = amount * interestRate;
+     balance += (amount + interest);
+     System.out.println("Deposited: " + amount + " (With Interest: " + interest + ")");
+ }
+}
+
+class HDFC_Bank extends CashTree {
+ private final double interestRate = 0.05;
+ private final double serviceCharge = 10;
+
+ public HDFC_Bank(String custName, int accNo, double balance) {
+     super("HDFC Bank", "HDFC001", "Bangalore", custName, accNo, balance);
+ }
+
+ 
+ public void withdraw(double amount) {
+     double totalAmount = amount + serviceCharge;
+     if (balance >= totalAmount) {
+         balance -= totalAmount;
+         System.out.println("Withdrawn: " + amount + " (Service Charge: " + serviceCharge + ")");
+     } else {
+         System.out.println("Insufficient balance!");
+     }
+ }
+
+ 
+ public void deposit(double amount) {
+     double interest = amount * interestRate;
+     balance += (amount + interest);
+     System.out.println("Deposited: " + amount + " (With Interest: " + interest + ")");
+ }
+}
+
+
+public class Bank {
+ public static void main(String[] args) {
+     Scanner sc = new Scanner(System.in);
+     CashTree bank = null;
+
+     System.out.println("Choose Bank:");
+     System.out.println("1. SBI Bank");
+     System.out.println("2. HDFC Bank");
+     int choice = sc.nextInt();
+     sc.nextLine(); 
+
+     System.out.print("Enter Customer Name: ");
+     String name = sc.nextLine();
+     System.out.print("Enter Account No: ");
+     int accNo = sc.nextInt();
+     System.out.print("Enter Initial Balance: ");
+     double balance = sc.nextDouble();
+
+     if (choice == 1) {
+         bank = new SBI_Bank(name, accNo, balance);
+     } else if (choice == 2) {
+         bank = new HDFC_Bank(name, accNo, balance);
+     } else {
+         System.out.println("Invalid Choice!");
+         System.exit(0);
+     }
+
+     int option;
+     do {
+         System.out.println("\n--- ATM Menu ---");
+         System.out.println("1. View Balance");
+         System.out.println("2. Withdraw");
+         System.out.println("3. Deposit");
+         System.out.println("4. Exit");
+         System.out.print("Enter choice: ");
+         option = sc.nextInt();
+
+         switch (option) {
+             case 1:
+                 bank.viewBalance();
+                 break;
+             case 2:
+                 System.out.print("Enter amount to withdraw: ");
+                 double w = sc.nextDouble();
+                 bank.withdraw(w);
+                 break;
+             case 3:
+                 System.out.print("Enter amount to deposit: ");
+                 double d = sc.nextDouble();
+                 bank.deposit(d);
+                 break;
+             case 4:
+                 System.out.println("Exiting...");
+                 break;
+             default:
+                 System.out.println("Invalid option!");
+         }
+     } while (option != 4);
+
+     sc.close();
+ }
+}
+
